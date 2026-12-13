@@ -36,17 +36,18 @@ export const PROFILE = {
   github: "https://github.com/Saurabh1616",
   linkedin: "https://www.linkedin.com/in/saurabhrajpoot08/",
   instagram: "https://www.instagram.com/oyeeee.saurabh/",
-  domain: "https://saurabh1616.is-a.dev",
+  domain: "https://saurabhcodes.vercel.app",
+  customDomain: "https://saurabh1616.is-a.dev",
   availability: "Open for internships & software engineering roles",
 };
 
 export const KEY_METRICS = [
   {
-    value: "17+",
+    value: "18+",
     label: "Public GitHub repositories shipped",
   },
   {
-    value: "10+",
+    value: "11+",
     label: "Live production deployments on Vercel & Netlify",
   },
   {
@@ -102,14 +103,74 @@ export const FOCUS_AREAS = [
     icon: "cpu",
   },
   {
-    title: "Student & Developer Tooling",
+    title: "Developer & Web Exploration Tools",
     description:
-      "Shipping practical portals for VIT students, scholarship matching engines, CLI GPA evaluators, and zero-backend browser utilities.",
+      "Shipping GitHub intelligence workbenches, Wayback Machine browsers, VIT student portals, and zero-backend browser utilities.",
     icon: "terminal",
   },
 ];
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    slug: "gitdevhunt",
+    name: "DevHunt (GitDevHunt)",
+    eyebrow: "NEXT.JS / GITHUB API / MERMAID",
+    category: "Full-Stack",
+    shortDesc:
+      "Discover viral & helpful GitHub repositories, inspect full repo intelligence (languages, contributors, commits, file tree), and visualize any codebase with interactive Mermaid GitDiagrams.",
+    longDesc:
+      "DevHunt turns GitHub repository discovery into an engineering intelligence workbench. It pairs curated GitHub radar presets (Viral, Rising 48h, Helpful DevTools, Hidden Gems) with interactive Mermaid flowchart diagrams, SVG export, and an AI/deterministic repository breakdown mode.",
+    highlights: [
+      "Live GitHub REST API radar with curated presets, language/topic filters, 10-minute caching, and rate-limit telemetry",
+      "Interactive Mermaid GitDiagram generator with zoom/pan controls, node-to-file-tree navigation, and SVG export",
+      "Full repository inspector covering contributors, commits, README viewer, file tree, and AI/offline explainer",
+    ],
+    stack: ["Next.js", "TypeScript", "GitHub REST API", "Mermaid", "Tailwind CSS", "Vercel"],
+    githubUrl: "https://github.com/Saurabh1616/GitDevHunt",
+    liveUrl: "https://gitdevhunt.vercel.app",
+    featured: true,
+    language: "TypeScript",
+    metrics: [
+      { label: "Radar Presets", value: "6 Feeds" },
+      { label: "Diagrams", value: "Mermaid SVG" },
+      { label: "Cache TTL", value: "10 min" },
+    ],
+    architecture: [
+      "Same-origin API proxy with 10-minute in-memory caching and optional GITHUB_TOKEN 5,000 req/hr scaling",
+      "Multi-provider AI breakdown (Gemini, Groq, OpenRouter, OpenAI) with deterministic README/metadata fallback",
+      "Interactive flowchart TD architecture mapper linking diagram nodes directly to repository files",
+    ],
+  },
+  {
+    slug: "webhistory",
+    name: "Internet Time Machine (WebHistory)",
+    eyebrow: "TYPESCRIPT / VITE / WAYBACK API",
+    category: "Frontend & Tools",
+    shortDesc:
+      "Travel through the history of the internet — browse real archived websites from the Internet Archive Wayback Machine spanning 1996 to 2026 with zero backend or API keys.",
+    longDesc:
+      "Internet Time Machine connects directly to the Internet Archive Wayback Machine's Sparkline, CDX, and Availability APIs via same-origin Vercel rewrites. Every capture date, timeline bar, and archived page comes straight from the Archive with sandboxed iframe isolation.",
+    highlights: [
+      "Integrates Wayback Sparkline, CDX search, and Availability endpoints across 30 years of web history (1996–2026)",
+      "Same-origin /api/* rewrites in Vite & Vercel with no-referrer privacy policy and 1-hour sessionStorage cache",
+      "Sandboxed if_ playback iframe preventing legacy frame-busting scripts from hijacking navigation",
+    ],
+    stack: ["TypeScript", "Vite", "Wayback Machine API", "Vercel Rewrites", "CSS3"],
+    githubUrl: "https://github.com/Saurabh1616/WebHistory",
+    liveUrl: "https://internettimemachine.vercel.app",
+    featured: true,
+    language: "TypeScript",
+    metrics: [
+      { label: "Archive Span", value: "1996–2026" },
+      { label: "API Keys", value: "Zero" },
+      { label: "Cache TTL", value: "1 Hour" },
+    ],
+    architecture: [
+      "Vite dev proxy and Vercel production vercel.json rewrites bypass missing upstream CORS headers",
+      "Automatic fallback from Wayback sparkline calendar endpoint to documented CDX API with 20s timeout & retry",
+      "Sandboxed iframe without allow-top-navigation plus in-app session history back/forward controls",
+    ],
+  },
   {
     slug: "cardscope-india",
     name: "CardScope India",
@@ -125,7 +186,7 @@ export const PROJECTS: ProjectItem[] = [
       "21-table Supabase PostgreSQL schema with RLS, devaluation changelog, and explainable 0–5 ratings",
     ],
     stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "Vitest"],
-    githubUrl: "https://github.com/Saurabh1616/cardscope-india",
+    githubUrl: "https://github.com/Saurabh1616/CardScopeIndia",
     liveUrl: "https://cardscopeindia.vercel.app",
     featured: true,
     language: "TypeScript / PLpgSQL",
@@ -185,7 +246,7 @@ export const PROJECTS: ProjectItem[] = [
       "Multi-dimensional instant filtering by qualification, department, state, admit cards, and results",
     ],
     stack: ["Next.js 16", "TypeScript", "Python", "SQLite", "Tailwind CSS", "Telegram Scraper"],
-    githubUrl: "https://github.com/Saurabh1616/bharat-job-alert",
+    githubUrl: "https://github.com/Saurabh1616/BharatJobAlert",
     liveUrl: "https://bharatjobalert.vercel.app",
     featured: true,
     stars: 1,
@@ -277,7 +338,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     stack: ["JavaScript", "HTML5", "CSS3", "Node.js", "GitHub Actions", "Vercel"],
     githubUrl: "https://github.com/Saurabh1616/Tech_Calendar",
-    liveUrl: "https://techcalendar-liart.vercel.app",
+    liveUrl: "https://techcalendar.vercel.app",
     featured: true,
     language: "JavaScript",
     metrics: [
@@ -344,11 +405,11 @@ export const PROJECTS: ProjectItem[] = [
     highlights: [
       "Interactive BMI calculator with instant metric classification and health range feedback",
       "Responsive pricing matrix, trainer/facility gallery, and interactive lead modal",
-      "Hosted live via GitHub Pages with mobile-first Tailwind CSS layouts",
+      "Hosted live on Vercel & GitHub Pages with mobile-first Tailwind CSS layouts",
     ],
-    stack: ["CSS3", "Tailwind CSS", "JavaScript", "GitHub Pages"],
+    stack: ["CSS3", "Tailwind CSS", "JavaScript", "Vercel"],
     githubUrl: "https://github.com/Saurabh1616/fitclub-gym-website",
-    liveUrl: "https://saurabh1616.github.io/fitclub-gym-website/",
+    liveUrl: "https://fitclubgym07.vercel.app",
     featured: false,
     language: "CSS / JS",
   },
@@ -364,11 +425,10 @@ export const PROJECTS: ProjectItem[] = [
     highlights: [
       "Computes comparative metrics against class mean, maximum, and minimum thresholds",
       "Generates structured student performance summaries for quick academic review",
-      "Paired with an accessible web frontend hosted on Vercel",
+      "Clean Java statistical logic for classroom evaluation workflows",
     ],
-    stack: ["Java", "Statistics", "HTML/CSS", "Vercel"],
+    stack: ["Java", "Statistics", "OOP"],
     githubUrl: "https://github.com/Saurabh1616/GradeAnalyzer",
-    liveUrl: "https://gradeanalyzer-liart.vercel.app",
     featured: false,
     language: "Java",
   },
@@ -432,20 +492,19 @@ export const PROJECTS: ProjectItem[] = [
   {
     slug: "qr-codegen",
     name: "QR_CodeGen",
-    eyebrow: "PYTHON / PILLOW / WEB UTILITY",
+    eyebrow: "PYTHON / PILLOW / CLI UTILITY",
     category: "Python & Automation",
     shortDesc:
-      "Lightweight Python QR Code generator encoding URLs, text, and contact payloads into crisp scannable QR graphics using qrcode and Pillow, with a web deployment.",
+      "Lightweight Python QR Code generator encoding URLs, text, and contact payloads into crisp scannable QR graphics using qrcode and Pillow.",
     longDesc:
-      "A fast, zero-bloat utility for encoding URLs, text, and email payloads into high-contrast QR codes via Python CLI or the live web interface.",
+      "A fast, zero-bloat Python utility for encoding URLs, text, and email payloads into high-contrast QR codes via qrcode and Pillow.",
     highlights: [
       "Encodes arbitrary URLs, contact strings, and text payloads into PNG QR codes",
       "Built on Python qrcode and Pillow imaging libraries with clean CLI ergonomics",
-      "Live companion web interface hosted on Vercel",
+      "Lightweight single-purpose tool for rapid offline QR generation",
     ],
-    stack: ["Python", "Pillow", "qrcode", "Vercel"],
+    stack: ["Python", "Pillow", "qrcode", "CLI"],
     githubUrl: "https://github.com/Saurabh1616/QR_CodeGen",
-    liveUrl: "https://qrcodegen-mocha.vercel.app",
     featured: false,
     language: "Python",
   },
@@ -474,17 +533,17 @@ export const PROJECTS: ProjectItem[] = [
     eyebrow: "NEXT.JS 16 / TYPESCRIPT / TAILWIND",
     category: "Full-Stack",
     shortDesc:
-      "Minimalist dark-first developer portfolio engineered with Next.js App Router, semantic Material-inspired surface tokens, interactive project labs, and Vercel + is-a.dev DNS.",
+      "Minimalist dark-first developer portfolio engineered with Next.js App Router, semantic Material-inspired surface tokens, interactive project labs, and Vercel deployment.",
     longDesc:
       "Built to showcase every public engineering project in one fast, accessible, responsive web experience with interactive architecture demos, printable web resume, and technical notes.",
     highlights: [
       "Alternating semantic surface hierarchy with instant Dark/Light mode persistence",
-      "6 interactive project preview widgets demonstrating real system mechanics client-side",
-      "Deployed on Vercel with custom domain routing on saurabh1616.is-a.dev",
+      "8 interactive project preview widgets demonstrating real system mechanics client-side",
+      "Deployed live on Vercel (saurabhcodes.vercel.app) with is-a.dev custom domain configuration",
     ],
     stack: ["Next.js 16", "TypeScript", "Tailwind CSS v4", "Lucide React", "Vercel"],
     githubUrl: "https://github.com/Saurabh1616/saurabh.dev",
-    liveUrl: "https://saurabh1616.is-a.dev",
+    liveUrl: "https://saurabhcodes.vercel.app",
     featured: false,
     language: "TypeScript",
   },
@@ -542,8 +601,9 @@ export const EXPERIENCE_TIMELINE = [
     organization: "Independent & Open Source Projects",
     location: "VIT Bhopal · Remote",
     description:
-      "Architected and shipped 17+ public repositories spanning Next.js 16 platforms, Supabase/Prisma PostgreSQL schemas, Python RAG pipelines, and automated data ingestion systems.",
+      "Architected and shipped 18+ public repositories spanning Next.js 16 platforms, Supabase/Prisma PostgreSQL schemas, Python RAG pipelines, GitHub intelligence tools, and automated data ingestion systems.",
     highlights: [
+      "Built DevHunt (GitHub Radar + interactive Mermaid GitDiagrams) and Internet Time Machine (1996–2026 Wayback Machine browser).",
       "Built CardScope India (173+ cards, 21-table Supabase schema, Vitest-verified deterministic rewards engine).",
       "Engineered ResourceVault with a 16-model Prisma schema, SSRF-protected health monitoring, and RBAC moderation.",
       "Created Bharat Job Alert & ScholarFinder combining Python ingestion/matching engines with live web deployments.",

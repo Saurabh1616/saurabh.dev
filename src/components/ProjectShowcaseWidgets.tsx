@@ -10,11 +10,231 @@ import {
   Database,
   FileSpreadsheet,
   FileText,
+  GitBranch,
   GraduationCap,
+  History,
   Lock,
   ShieldCheck,
   Terminal,
 } from "lucide-react";
+
+export function GitDevHuntWidget() {
+  const [tab, setTab] = useState<"radar" | "diagram" | "ai">("radar");
+  const [preset, setPreset] = useState<"viral" | "rising" | "devtools">("viral");
+
+  const repos = {
+    viral: [
+      { name: "vercel/next.js", lang: "TypeScript", stars: "130k", badge: "Viral" },
+      { name: "deepseek-ai/DeepSeek-R1", lang: "Python", stars: "89k", badge: "Trending" },
+    ],
+    rising: [
+      { name: "browser-use/browser-use", lang: "Python", stars: "48k", badge: "Rising 48h" },
+      { name: "modelcontextprotocol/servers", lang: "TypeScript", stars: "34k", badge: "Rising 48h" },
+    ],
+    devtools: [
+      { name: "astral-sh/uv", lang: "Rust", stars: "46k", badge: "DevTools" },
+      { name: "biomejs/biome", lang: "Rust", stars: "18k", badge: "DevTools" },
+    ],
+  }[preset];
+
+  return (
+    <div className="rounded-sm border border-outline-variant/60 bg-surface-container-low overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant/50 bg-surface-container px-4 py-3">
+        <div className="flex items-center gap-2">
+          <GitBranch className="h-4 w-4 text-emerald-400" />
+          <span className="text-xs font-semibold text-on-surface">
+            DevHunt Workbench
+          </span>
+        </div>
+        <div className="flex items-center gap-1 font-mono text-[11px]">
+          {[
+            { id: "radar", label: "Radar" },
+            { id: "diagram", label: "GitDiagram" },
+            { id: "ai", label: "AI Breakdown" },
+          ].map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setTab(item.id as typeof tab)}
+              className={`px-2.5 py-1 transition-colors cursor-pointer ${
+                tab === item.id
+                  ? "bg-primary text-on-primary font-semibold"
+                  : "text-on-surface-variant hover:text-on-surface"
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="p-4 sm:p-5 space-y-4">
+        {tab === "radar" && (
+          <>
+            <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+              {[
+                { id: "viral", label: "Viral" },
+                { id: "rising", label: "Rising 48h" },
+                { id: "devtools", label: "Helpful DevTools" },
+              ].map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setPreset(p.id as typeof preset)}
+                  className={`border px-2.5 py-1 cursor-pointer ${
+                    preset === p.id
+                      ? "bg-primary text-on-primary border-primary font-semibold"
+                      : "border-outline-variant text-on-surface-variant hover:text-on-surface"
+                  }`}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+            <div className="space-y-2">
+              {repos.map((r) => (
+                <div
+                  key={r.name}
+                  className="flex items-center justify-between border border-outline-variant/50 bg-surface p-3"
+                >
+                  <div>
+                    <div className="font-mono text-xs font-semibold text-on-surface">
+                      {r.name}
+                    </div>
+                    <div className="font-mono text-[11px] text-on-surface-variant mt-0.5">
+                      {r.lang} · 10-min REST cache active
+                    </div>
+                  </div>
+                  <div className="text-right font-mono">
+                    <div className="text-xs font-semibold text-amber-300">
+                      ★ {r.stars}
+                    </div>
+                    <div className="text-[10px] text-emerald-400">{r.badge}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        {tab === "diagram" && (
+          <div className="border border-outline-variant/50 bg-surface p-3.5 font-mono text-[11px] space-y-2">
+            <div className="flex items-center justify-between text-emerald-400">
+              <span>flowchart TD · Clickable Nodes</span>
+              <span>Export SVG</span>
+            </div>
+            <div className="grid grid-cols-3 gap-2 pt-1 text-center">
+              <div className="border border-outline-variant p-2 text-on-surface">
+                app/page.tsx
+              </div>
+              <div className="border border-emerald-400/50 p-2 text-emerald-400">
+                lib/github.ts
+              </div>
+              <div className="border border-outline-variant p-2 text-on-surface">
+                Mermaid SVG
+              </div>
+            </div>
+            <div className="text-on-surface-variant text-[10px] pt-1">
+              Click any diagram node to jump directly to its source file in the tree.
+            </div>
+          </div>
+        )}
+
+        {tab === "ai" && (
+          <div className="border border-outline-variant/50 bg-surface p-3.5 space-y-2 text-xs">
+            <div className="flex items-center justify-between font-mono text-[10px] text-emerald-400">
+              <span>EXPLAIN LIKE I&apos;M A BEGINNER</span>
+              <span>Deterministic Fallback</span>
+            </div>
+            <p className="text-on-surface-variant leading-relaxed">
+              Summarizes purpose, why developers star the repo, setup commands,
+              and architecture layers using Gemini/Groq/OpenAI or local README parsing.
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function WebHistoryWidget() {
+  const [era, setEra] = useState<"1996" | "2004" | "2015" | "2026">("2004");
+
+  const snapshots = {
+    "1996": {
+      site: "yahoo.com",
+      captures: "412 snapshots",
+      note: "Static HTML text directory · 14 KB total payload · No CSS",
+    },
+    "2004": {
+      site: "google.com",
+      captures: "3,840 snapshots",
+      note: "Classic tabular search homepage · Web, Images, Groups, Directory",
+    },
+    "2015": {
+      site: "github.com",
+      captures: "12,910 snapshots",
+      note: "Responsive Octocat landing · Early open-source collaboration era",
+    },
+    "2026": {
+      site: "vercel.com",
+      captures: "28,400 snapshots",
+      note: "Modern edge cloud UI · Live archive playback via if_ iframe",
+    },
+  }[era];
+
+  return (
+    <div className="rounded-sm border border-outline-variant/60 bg-surface-container-low overflow-hidden">
+      <div className="flex items-center justify-between border-b border-outline-variant/50 bg-surface-container px-4 py-3">
+        <div className="flex items-center gap-2">
+          <History className="h-4 w-4 text-emerald-400" />
+          <span className="text-xs font-semibold text-on-surface">
+            Internet Time Machine
+          </span>
+        </div>
+        <span className="font-mono text-[10px] text-emerald-400">
+          Wayback CDX · 1996–2026
+        </span>
+      </div>
+
+      <div className="p-4 sm:p-5 space-y-4">
+        <div className="grid grid-cols-4 gap-1.5 font-mono text-[11px]">
+          {(["1996", "2004", "2015", "2026"] as const).map((yr) => (
+            <button
+              key={yr}
+              type="button"
+              onClick={() => setEra(yr)}
+              className={`border py-1.5 cursor-pointer transition-colors ${
+                era === yr
+                  ? "bg-primary text-on-primary border-primary font-semibold"
+                  : "border-outline-variant text-on-surface-variant hover:text-on-surface"
+              }`}
+            >
+              {yr}
+            </button>
+          ))}
+        </div>
+
+        <div className="border border-outline-variant/50 bg-surface p-3.5 space-y-2">
+          <div className="flex items-center justify-between font-mono text-xs">
+            <span className="text-on-surface font-semibold">
+              web.archive.org/web/{era}*/{snapshots.site}
+            </span>
+            <span className="text-emerald-400 text-[11px]">
+              {snapshots.captures}
+            </span>
+          </div>
+          <p className="text-xs text-on-surface-variant">{snapshots.note}</p>
+        </div>
+
+        <div className="flex items-center justify-between font-mono text-[10px] text-on-surface-variant">
+          <span>Proxy: /api/sparkline + /api/cdx</span>
+          <span className="text-emerald-400">Sandboxed if_ Frame</span>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function CardScopeWidget() {
   const [tab, setTab] = useState<"engine" | "radar" | "schema">("engine");
@@ -759,6 +979,10 @@ export function TechCalendarWidget() {
 
 export function ProjectWidget({ slug }: { slug: string }) {
   switch (slug) {
+    case "gitdevhunt":
+      return <GitDevHuntWidget />;
+    case "webhistory":
+      return <WebHistoryWidget />;
     case "cardscope-india":
       return <CardScopeWidget />;
     case "resourcevault":
