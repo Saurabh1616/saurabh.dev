@@ -7,9 +7,14 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { CommandPalette } from "@/components/CommandPalette";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { ProjectsProvider } from "@/components/ProjectsProvider";
 import { PROFILE } from "@/data/portfolio";
+import { fetchGitHubProjects } from "@/lib/github";
 
 const hanken = Hanken_Grotesk({
   subsets: ["latin"],
@@ -65,11 +70,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const synced = await fetchGitHubProjects();
+
   return (
     <html
       lang="en"
@@ -83,11 +90,21 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-surface text-on-surface selection:bg-primary selection:text-on-primary">
+      <body className="min-h-screen flex flex-col bg-surface text-on-surface selection:bg-cyan-400 selection:text-slate-950">
         <ThemeProvider>
-          <Navbar />
-          <main className="flex-1 pt-16">{children}</main>
-          <Footer />
+          <ProjectsProvider
+            initialProjects={synced.projects}
+            initialSyncedAt={synced.lastSyncedAt}
+            initialSource={synced.source}
+          >
+            <SmoothScrollProvider>
+              <ScrollProgress />
+              <CommandPalette />
+              <Navbar />
+              <main className="flex-1 pt-16">{children}</main>
+              <Footer />
+            </SmoothScrollProvider>
+          </ProjectsProvider>
         </ThemeProvider>
       </body>
     </html>

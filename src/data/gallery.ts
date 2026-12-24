@@ -1,0 +1,132 @@
+export interface GalleryItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  category: "Web Platforms" | "AI & Data" | "Visual Identity";
+  image: string;
+  projectSlug?: string;
+  liveUrl?: string;
+  githubUrl: string;
+  tags: string[];
+  featuredSpan?: "wide" | "normal";
+  accent: string;
+}
+
+export const GALLERY_ITEMS: GalleryItem[] = [
+  {
+    id: "devhunt-workbench",
+    title: "DevHunt — Codebase Intelligence",
+    subtitle: "Mermaid GitDiagram architecture flowcharts, viral radar feeds, and multi-LLM repository breakdowns.",
+    category: "Web Platforms",
+    image: "/images/gallery-devhunt.svg",
+    projectSlug: "gitdevhunt",
+    liveUrl: "https://gitdevhunt.vercel.app",
+    githubUrl: "https://github.com/Saurabh1616/GitDevHunt",
+    tags: ["Next.js", "Mermaid SVG", "GitHub API"],
+    featuredSpan: "wide",
+    accent: "from-emerald-400/20 to-cyan-400/20",
+  },
+  {
+    id: "time-machine",
+    title: "Internet Time Machine (1996–2026)",
+    subtitle: "30 years of live Wayback Machine captures rendered inside a sandboxed zero-backend browser.",
+    category: "Web Platforms",
+    image: "/images/gallery-timemachine.svg",
+    projectSlug: "webhistory",
+    liveUrl: "https://internettimemachine.vercel.app",
+    githubUrl: "https://github.com/Saurabh1616/WebHistory",
+    tags: ["TypeScript", "Vite", "Wayback CDX"],
+    featuredSpan: "normal",
+    accent: "from-amber-400/20 to-cyan-400/20",
+  },
+  {
+    id: "cardscope-india",
+    title: "CardScope India — Rewards Engine",
+    subtitle: "173+ indexed Indian credit cards with a 21-table Supabase RLS schema and deterministic rupee math.",
+    category: "Web Platforms",
+    image: "/images/gallery-cardscope.svg",
+    projectSlug: "cardscope-india",
+    liveUrl: "https://cardscopeindia.vercel.app",
+    githubUrl: "https://github.com/Saurabh1616/CardScopeIndia",
+    tags: ["Supabase RLS", "Vitest", "FinTech"],
+    featuredSpan: "normal",
+    accent: "from-indigo-400/20 to-emerald-400/20",
+  },
+  {
+    id: "documind-rag",
+    title: "DocuMind — Offline & LLM RAG",
+    subtitle: "Page-attributed PDF/DOCX retrieval with zero-API-key TF-IDF/BM25 fallback and Anki study exports.",
+    category: "AI & Data",
+    image: "/images/gallery-documind.svg",
+    projectSlug: "documind",
+    githubUrl: "https://github.com/Saurabh1616/documind",
+    tags: ["Python", "TF-IDF / BM25", "Gemini"],
+    featuredSpan: "wide",
+    accent: "from-purple-400/20 to-cyan-400/20",
+  },
+  {
+    id: "resourcevault-ssrf",
+    title: "ResourceVault — SSRF Security Core",
+    subtitle: "16-model Prisma directory blocking private IP ranges with real-time URL duplicate detection.",
+    category: "Web Platforms",
+    image: "/images/gallery-resourcevault.svg",
+    projectSlug: "resourcevault",
+    liveUrl: "https://resource-vault-zeta.vercel.app",
+    githubUrl: "https://github.com/Saurabh1616/ResourceVault",
+    tags: ["Next.js 16", "Prisma", "SSRF Guard"],
+    featuredSpan: "normal",
+    accent: "from-cyan-400/20 to-emerald-400/20",
+  },
+  {
+    id: "bharat-job-alert",
+    title: "Bharat Job Alert — Gazette Pipeline",
+    subtitle: "Automated Python Telegram ingestion verified directly against official .gov.in and .nic.in PDFs.",
+    category: "AI & Data",
+    image: "/images/gallery-bharatalert.svg",
+    projectSlug: "bharat-job-alert",
+    liveUrl: "https://bharatjobalert.vercel.app",
+    githubUrl: "https://github.com/Saurabh1616/BharatJobAlert",
+    tags: ["Python", "SQLite", ".gov.in PDF"],
+    featuredSpan: "normal",
+    accent: "from-emerald-400/20 to-indigo-400/20",
+  },
+  {
+    id: "scholarfinder-matcher",
+    title: "ScholarFinder — Weighted Matcher",
+    subtitle: "0–100% eligibility scoring radar across Indian Central NSP & State DBT grants with Kanban tracking.",
+    category: "AI & Data",
+    image: "/images/gallery-scholarfinder.svg",
+    projectSlug: "scholarfinder",
+    liveUrl: "https://myscholarfinder.vercel.app/",
+    githubUrl: "https://github.com/Saurabh1616/ScholarFinder",
+    tags: ["Flask", "Pytest", "Matching Engine"],
+    featuredSpan: "normal",
+    accent: "from-amber-400/20 to-emerald-400/20",
+  },
+  {
+    id: "tech-calendar-2027",
+    title: "Tech Calendar 2027 — Cron Matrix",
+    subtitle: "Daily GitHub Actions RSS/API sync feeding a zero-dependency full-year hackathon & expo heat strip.",
+    category: "AI & Data",
+    image: "/images/gallery-techcalendar.svg",
+    projectSlug: "tech-calendar",
+    liveUrl: "https://techcalendar.vercel.app",
+    githubUrl: "https://github.com/Saurabh1616/Tech_Calendar",
+    tags: ["GitHub Actions", ".ics Export", "Zero Deps"],
+    featuredSpan: "normal",
+    accent: "from-cyan-400/20 to-indigo-400/20",
+  },
+  {
+    id: "cyber-editorial-persona",
+    title: "Saurabh.dev — Studio Identity",
+    subtitle: "Cyber-editorial spatial avatar and holographic telemetry frame crafted for saurabh.dev v2.0.",
+    category: "Visual Identity",
+    image: "/images/hero-avatar.svg",
+    projectSlug: "saurabh-dev",
+    liveUrl: "https://saurabhcodes.vercel.app",
+    githubUrl: "https://github.com/Saurabh1616/saurabh.dev",
+    tags: ["SVG Art", "Motion", "GSAP + Lenis"],
+    featuredSpan: "normal",
+    accent: "from-cyan-400/20 to-purple-400/20",
+  },
+];

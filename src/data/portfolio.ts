@@ -1,5 +1,26 @@
+export const PROJECT_WIDGET_SLUGS = new Set([
+  "gitdevhunt",
+  "webhistory",
+  "cardscope-india",
+  "resourcevault",
+  "bharat-job-alert",
+  "documind",
+  "scholarfinder",
+  "tech-calendar",
+]);
+
+export function hasProjectWidget(slug: string): boolean {
+  return PROJECT_WIDGET_SLUGS.has(slug);
+}
+
+export interface ProjectLink {
+  label: string;
+  url: string;
+}
+
 export interface ProjectItem {
   slug: string;
+  repoName?: string;
   name: string;
   eyebrow: string;
   category:
@@ -14,8 +35,13 @@ export interface ProjectItem {
   stack: string[];
   githubUrl: string;
   liveUrl?: string;
+  secondaryLinks?: ProjectLink[];
   featured: boolean;
   stars?: number;
+  forks?: number;
+  pushedAt?: string;
+  topics?: string[];
+  source?: "curated" | "github";
   language: string;
   architecture?: string[];
   metrics?: { label: string; value: string }[];
@@ -43,12 +69,12 @@ export const PROFILE = {
 
 export const KEY_METRICS = [
   {
-    value: "18+",
+    value: "27+",
     label: "Public GitHub repositories shipped",
   },
   {
-    value: "11+",
-    label: "Live production deployments on Vercel & Netlify",
+    value: "17+",
+    label: "Live deployments on Vercel, Render & Netlify",
   },
   {
     value: "173+",
@@ -111,6 +137,88 @@ export const FOCUS_AREAS = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    slug: "interview-iq",
+    repoName: "Interview-IQ",
+    name: "Interview IQ",
+    eyebrow: "REACT 19 / EXPRESS 5 / MONGODB / RAG",
+    category: "AI & ML",
+    shortDesc:
+      "AI-powered full-stack interview prep platform running adaptive resume- and job-tailored mock interviews with phrase-level annotations, 6-criteria weighted scoring, STAR analysis, voice input, and PDF reports.",
+    longDesc:
+      "Interview IQ runs adaptive practice interviews tailored directly to a candidate's uploaded PDF resume and target job description. Built with React 19, TypeScript, Express 5, and MongoDB 8, it computes deterministic weighted scores across six criteria, adjusts difficulty dynamically on a 1–5 scale, highlights verbatim phrases with targeted feedback, and exports formatted PDF reports via PDFKit.",
+    highlights: [
+      "Deterministic 6-criteria weighted scoring (relevance, correctness, clarity, depth, communication, examples) with automatic 1–5 adaptive difficulty scaling",
+      "Hybrid resume RAG retrieval using Gemini embeddings with MongoDB Atlas Vector Search, in-server cosine similarity, and keyword fallback",
+      "Hardened HttpOnly JWT cookie rotation, Google OAuth, voice input (useSpeech), STAR behavioral breakdowns, PDFKit reports, and Zero-Key Demo Mode",
+    ],
+    stack: [
+      "React 19",
+      "TypeScript",
+      "Express 5",
+      "MongoDB",
+      "Gemini API",
+      "Groq",
+      "Tailwind CSS 4",
+      "Vitest",
+    ],
+    githubUrl: "https://github.com/Saurabh1616/Interview-IQ",
+    liveUrl: "https://interviewiq-aihelp.onrender.com",
+    featured: true,
+    stars: 0,
+    forks: 0,
+    language: "TypeScript",
+    metrics: [
+      { label: "Scoring Rubric", value: "6 Criteria" },
+      { label: "Difficulty", value: "1–5 Adaptive" },
+      { label: "Demo Mode", value: "Zero API Key" },
+    ],
+    architecture: [
+      "Unified AI provider interface (Gemini primary/fallback + optional Groq) enforcing Zod-validated JSON and verbatim quote verification",
+      "Express 5 REST API with Mongoose 9 schemas, MongoDB GridFS PDF storage (or Cloudinary), Pino logging, and x-requested-with CSRF protection",
+      "GitHub Actions CI running Vitest, React Testing Library, and Supertest suites against a live MongoDB 8 service container",
+    ],
+  },
+  {
+    slug: "casehorizon",
+    repoName: "CaseHorizon",
+    name: "CaseHorizon",
+    eyebrow: "TYPESCRIPT / PYTHON / PUBLIC COURT DATA",
+    category: "Full-Stack",
+    shortDesc:
+      "Public-record tracker analyzing how long Indian High Courts and the Supreme Court take to decide cases, paired with live legal news feeds, citation normalization, and browser-side case triage.",
+    longDesc:
+      "CaseHorizon turns open Indian judicial records into clear, login-free timelines and analytics. Combining a Python ingestion pipeline over AWS Open Data court judgment archives with live RSS/Atom aggregation from ~60 legal feeds and court YouTube channels, it surfaces median decision times, order PDFs, IPC/BNS/CrPC/BNSS citation converters, and client-side CSV stall-risk triage.",
+    highlights: [
+      "Tracks High Court and Supreme Court decisions from Dattam Labs' CC BY 4.0 open archives with median registration-to-decision timelines and order PDFs",
+      "Live intelligence engine polling ~60 legal press, national news, High Court RSS feeds, and official court YouTube channels every 5 minutes",
+      "Built-in IPC/BNS/CrPC/BNSS citation normalizer, clustered multi-publisher story ranking, and browser-only CSV case stall-risk triage",
+    ],
+    stack: [
+      "TypeScript",
+      "Next.js",
+      "Python",
+      "AWS Open Data",
+      "RSS/Atom Feeds",
+      "Vercel",
+    ],
+    githubUrl: "https://github.com/Saurabh1616/CaseHorizon",
+    liveUrl: "https://casehorizon.vercel.app",
+    featured: true,
+    stars: 0,
+    forks: 0,
+    language: "TypeScript",
+    metrics: [
+      { label: "Live Feeds", value: "~60 Sources" },
+      { label: "Poll Cadence", value: "5 min" },
+      { label: "Access", value: "No Login" },
+    ],
+    architecture: [
+      "pipeline/sync_judgments.py summarizes ~190 MB of High Court & Supreme Court archives daily into compact judgments.json snapshots",
+      "pipeline/sync_live_intelligence.py clusters reports across publishers and refreshes media_feed.json and youtube_feed.json",
+      "Client-side CSV triage ranks custom case lists by stall risk with zero server uploads; verified by Python and Node test suites",
+    ],
+  },
   {
     slug: "gitdevhunt",
     name: "DevHunt (GitDevHunt)",
@@ -414,6 +522,222 @@ export const PROJECTS: ProjectItem[] = [
     language: "CSS / JS",
   },
   {
+    slug: "desi-boys-radio",
+    repoName: "desi-boys-radio",
+    name: "Desi Boys Radio",
+    eyebrow: "JAVASCRIPT / YOUTUBE & SPOTIFY API / VERCEL",
+    category: "Frontend & Tools",
+    shortDesc:
+      "Atmospheric Indian highway web radio player streaming 177+ Punjabi, Haryanvi, Desi Hip-Hop, and Bollywood tracks with full-song playback, crossfading scenes, and zero login required.",
+    longDesc:
+      "Desi Boys Radio pairs full-bleed North Indian highway scenes (Dusk, Dhaba, Rain) with a vinyl-dock playback engine that streams full-length songs via the YouTube IFrame API with automatic backup lookup, video mode, and official Spotify embeds. Serverless Vercel endpoints auto-sync new tracks from the curated Spotify playlist.",
+    highlights: [
+      "Full-song YouTube IFrame engine with automatic youtubeAltId backup, /api/youtube fallback, seek bar, shuffle, and Media Session controls",
+      "Three atmospheric highway backgrounds (Dusk, Dhaba, Rain) with dedicated mobile artwork and smooth crossfade switching",
+      "Edge-cached /api/playlist & /api/youtube Vercel endpoints, keyboard shortcuts, and searchable 177+ track catalog",
+    ],
+    stack: [
+      "JavaScript",
+      "YouTube IFrame API",
+      "Spotify Embed",
+      "Vercel Serverless",
+      "CSS3",
+    ],
+    githubUrl: "https://github.com/Saurabh1616/desi-boys-radio",
+    liveUrl: "https://desi-boys-radio.vercel.app",
+    secondaryLinks: [
+      {
+        label: "Spotify Playlist",
+        url: "https://open.spotify.com/playlist/17MfYXPoAPYwPn076NlOZR",
+      },
+    ],
+    featured: false,
+    stars: 0,
+    forks: 0,
+    language: "JavaScript",
+    metrics: [
+      { label: "Tracks", value: "177+" },
+      { label: "Scenes", value: "3 Ambient" },
+      { label: "Auth", value: "Zero Login" },
+    ],
+    architecture: [
+      "Edge-cached serverless endpoints (/api/playlist, /api/youtube) pull newly added Spotify tracks and resolve embeddable video IDs",
+      "SEO-ready semantic markup with MusicPlaylist & FAQPage JSON-LD, sitemap.xml, robots.txt, and web manifest",
+      "Keyboard-first controls (Space, arrows, S shuffle, B scene, / search, M mute)",
+    ],
+  },
+  {
+    slug: "snorlax-price-drop-bot",
+    repoName: "SnorlaxPriceDropBot",
+    name: "Snorlax Price Drop Bot",
+    eyebrow: "PYTHON / TELEGRAM BOT / E-COMMERCE ANALYTICS",
+    category: "Python & Automation",
+    shortDesc:
+      "Production-ready Telegram price tracker & smart buying advisor for 8 major Indian e-commerce stores (Amazon.in, Flipkart, Meesho, Myntra, Ajio, Nykaa, Tata Cliq, Snapdeal) with 30-day charts and alerts.",
+    longDesc:
+      "Snorlax Price Drop Bot turns any Indian e-commerce link or search query into a 30-day pricing dossier with a 0–10 deal score, buy-vs-wait advice, festive sale drop probabilities, matplotlib PNG charts, EN/HI audio summaries, and continuous APScheduler monitoring for instant drop alerts.",
+    highlights: [
+      "Supports 8 Indian marketplaces plus Schema.org fallback with cross-platform /compare, 30-day stats, and Deal Score (0–10)",
+      "Continuous APScheduler background monitoring (30–60 min intervals) for target price, % drop, and daily/weekly digests",
+      "Force-subscribe with persistent 'Try Again' request replay, full English/Hindi UI, group watchlists, and Matplotlib PNG charts",
+    ],
+    stack: [
+      "Python 3.12+",
+      "Telegram Bot API",
+      "APScheduler",
+      "Matplotlib",
+      "gTTS",
+      "Render",
+    ],
+    githubUrl: "https://github.com/Saurabh1616/SnorlaxPriceDropBot",
+    liveUrl: "https://t.me/PriceDrop08_AlertBot",
+    secondaryLinks: [
+      { label: "Channel @Snorlax08", url: "https://t.me/Snorlax08" },
+      {
+        label: "Health Check",
+        url: "https://snorlax-price-drop-bot.onrender.com/health",
+      },
+    ],
+    featured: false,
+    stars: 0,
+    forks: 0,
+    language: "Python",
+    metrics: [
+      { label: "Stores", value: "8+ India" },
+      { label: "Alert Cycle", value: "30–60 min" },
+      { label: "Languages", value: "EN / हिन्दी" },
+    ],
+    architecture: [
+      "Modular per-store parsers with Schema.org fallback and festive-calendar-aware 3–7 day drop probability engine",
+      "Persists pending link/query requests across force-subscribe gates so 'Try Again' resumes automatically",
+      "Shareable deal cards, Matplotlib price history PNGs, gTTS voice summaries, and CSV watchlist export",
+    ],
+  },
+  {
+    slug: "pdf-genbot",
+    repoName: "PDF_GenBot",
+    name: "Snorlax PDF Generator Bot",
+    eyebrow: "PYTHON / TELEGRAM BOT / PILLOW",
+    category: "Python & Automation",
+    shortDesc:
+      "Fast, privacy-first Telegram bot for converting images into clean PDFs and merging multiple PDF documents in memory, with optional combined QR bot hosting on a single Render service.",
+    longDesc:
+      "Snorlax PDF Generator Bot processes uploaded photos, JPEG/PNG/WebP files, and multi-PDF merge queues entirely in memory—respecting EXIF orientation, transparency, encrypted-file validation, and Render's 512 MB RAM budget. It also supports co-hosting the QR Code Generator Bot via /webhook/qr to save free-tier instance hours.",
+    highlights: [
+      "Converts photos/uncompressed images to PDF with Pillow EXIF/alpha handling and merges ordered PDF queues with validation",
+      "Custom sanitized filenames via /done <name>, mixed-type upload guards, and persistent 'Try Again' force-subscribe flow",
+      "Zero-disk in-memory processing with per-user TTL/size limits, JSON /health stats, and optional dual webhook hosting for QR Bot",
+    ],
+    stack: [
+      "Python",
+      "python-telegram-bot",
+      "Pillow",
+      "Webhooks",
+      "Render",
+    ],
+    githubUrl: "https://github.com/Saurabh1616/PDF_GenBot",
+    featured: false,
+    stars: 0,
+    forks: 0,
+    language: "Python",
+    metrics: [
+      { label: "Storage", value: "In-Memory" },
+      { label: "RAM Safe", value: "512 MB" },
+      { label: "Multi-Bot", value: "PDF + QR" },
+    ],
+  },
+  {
+    slug: "qr-codegenbot",
+    repoName: "QR_CodeGenBot",
+    name: "QR Code Generator Bot",
+    eyebrow: "PYTHON / TELEGRAM BOT / AUTOMATION",
+    category: "Python & Automation",
+    shortDesc:
+      "Lightweight, fast Telegram bot that transforms any URL, plain text, or contact info into crisp, high-resolution scannable QR codes instantly.",
+    longDesc:
+      "A single-purpose Python Telegram bot engineered for speed and simplicity: send any link, note, or contact string and immediately receive a high-contrast QR code image ready for sharing or printing.",
+    highlights: [
+      "Generates crisp scannable QR codes from URLs, text notes, and contact payloads directly inside Telegram",
+      "Lightweight webhook/polling architecture compatible with co-hosting inside PDF_GenBot on Render",
+      "Fast stateless request handling designed for daily mobile sharing workflows",
+    ],
+    stack: ["Python", "Telegram Bot API", "qrcode", "Automation"],
+    githubUrl: "https://github.com/Saurabh1616/QR_CodeGenBot",
+    featured: false,
+    stars: 0,
+    forks: 0,
+    language: "Python",
+  },
+  {
+    slug: "img-compressor-08",
+    repoName: "img_compressor_08",
+    name: "Image Compressor 08",
+    eyebrow: "HTML5 CANVAS / JAVASCRIPT / CLIENT-SIDE",
+    category: "Frontend & Tools",
+    shortDesc:
+      "Lightweight zero-backend client-side image compression tool using HTML5 Canvas with interactive quality tuning and instant side-by-side preview.",
+    longDesc:
+      "Runs 100% locally in the browser using the HTML5 Canvas API so images never leave the user's device. Tune compression quality interactively, compare preview size savings immediately, and download optimized files in one click.",
+    highlights: [
+      "100% client-side HTML5 Canvas compression with zero server uploads or privacy exposure",
+      "Interactive quality slider with real-time file-size comparison and instant preview",
+      "Zero-dependency static deployment hosted live on Vercel",
+    ],
+    stack: ["HTML5", "Canvas API", "JavaScript", "CSS3", "Vercel"],
+    githubUrl: "https://github.com/Saurabh1616/img_compressor_08",
+    liveUrl: "https://imgcompressor08.vercel.app",
+    featured: false,
+    stars: 0,
+    forks: 0,
+    language: "HTML",
+  },
+  {
+    slug: "vitbfac",
+    repoName: "vitbfac",
+    name: "VITBFac",
+    eyebrow: "NODE.JS / EXPRESS / STUDENT PORTAL",
+    category: "Full-Stack",
+    shortDesc:
+      "Faculty directory and student review portal for VIT Bhopal University built with Node.js and Express to help students make informed course choices.",
+    longDesc:
+      "Designed for the VIT Bhopal student community, VITBFac centralizes faculty profiles and structured course-instructor reviews inside a clean, searchable web portal powered by Node.js and Express.",
+    highlights: [
+      "Searchable faculty directory tailored specifically for VIT Bhopal University courses",
+      "Student review portal enabling peer feedback ahead of FFCS course registration",
+      "Built on Node.js and Express with fast live deployment on Vercel",
+    ],
+    stack: ["Node.js", "Express", "HTML5", "JavaScript", "Vercel"],
+    githubUrl: "https://github.com/Saurabh1616/vitbfac",
+    liveUrl: "https://vitbfac.vercel.app",
+    featured: false,
+    stars: 0,
+    forks: 0,
+    language: "HTML",
+  },
+  {
+    slug: "vit-teacher",
+    repoName: "vit-teacher",
+    name: "VIT Teacher Lookup",
+    eyebrow: "HTML / JAVASCRIPT / VIT TOOLING",
+    category: "Frontend & Tools",
+    shortDesc:
+      "Fast web-based faculty information and course instructor lookup interface built for VIT Bhopal students.",
+    longDesc:
+      "A lightweight, responsive lookup tool that lets VIT students quickly search instructor details and course assignments without digging through spreadsheets.",
+    highlights: [
+      "Instant client-side filtering across faculty names and instructor details",
+      "Mobile-friendly lookup interface built for quick FFCS reference",
+      "Deployed live on Vercel with zero backend overhead",
+    ],
+    stack: ["HTML5", "JavaScript", "CSS3", "Vercel"],
+    githubUrl: "https://github.com/Saurabh1616/vit-teacher",
+    liveUrl: "https://vitbfaculty.vercel.app",
+    featured: false,
+    stars: 1,
+    forks: 0,
+    language: "HTML",
+  },
+  {
     slug: "gradeanalyzer",
     name: "GradeAnalyzer",
     eyebrow: "JAVA / ACADEMIC ANALYTICS",
@@ -429,6 +753,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     stack: ["Java", "Statistics", "OOP"],
     githubUrl: "https://github.com/Saurabh1616/GradeAnalyzer",
+    liveUrl: "https://gradeanalyzer-liart.vercel.app",
     featured: false,
     language: "Java",
   },
@@ -505,6 +830,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     stack: ["Python", "Pillow", "qrcode", "CLI"],
     githubUrl: "https://github.com/Saurabh1616/QR_CodeGen",
+    liveUrl: "https://qrcodegen-mocha.vercel.app",
     featured: false,
     language: "Python",
   },
@@ -601,12 +927,12 @@ export const EXPERIENCE_TIMELINE = [
     organization: "Independent & Open Source Projects",
     location: "VIT Bhopal · Remote",
     description:
-      "Architected and shipped 18+ public repositories spanning Next.js 16 platforms, Supabase/Prisma PostgreSQL schemas, Python RAG pipelines, GitHub intelligence tools, and automated data ingestion systems.",
+      "Architected and shipped 27+ public repositories spanning Next.js 16 platforms, React 19/Express 5 AI systems, Supabase/Prisma PostgreSQL schemas, Python RAG & Telegram automation bots, and live web utilities.",
     highlights: [
+      "Built Interview IQ (adaptive AI mock interviews, 6-criteria rubric, hybrid RAG, PDF reports) and CaseHorizon (Indian court timeline & legal news intelligence).",
       "Built DevHunt (GitHub Radar + interactive Mermaid GitDiagrams) and Internet Time Machine (1996–2026 Wayback Machine browser).",
       "Built CardScope India (173+ cards, 21-table Supabase schema, Vitest-verified deterministic rewards engine).",
-      "Engineered ResourceVault with a 16-model Prisma schema, SSRF-protected health monitoring, and RBAC moderation.",
-      "Created Bharat Job Alert & ScholarFinder combining Python ingestion/matching engines with live web deployments.",
+      "Engineered ResourceVault, Bharat Job Alert, ScholarFinder, and Snorlax Price Drop Bot combining ingestion/matching engines with live deployments.",
     ],
   },
   {

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <radialGradient id="g1" cx="30%" cy="25%" r="70%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#0ea5e9" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#07090e"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.09"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="#07090e"/>
+  <rect width="1200" height="750" fill="url(#dots)"/>
+  <rect width="1200" height="750" fill="url(#g1)"/>
+  <!-- App Window Chrome -->
+  <rect x="88" y="72" width="1024" height="606" rx="22" fill="#0d111a" stroke="#1e293b" stroke-width="2"/>
+  <rect x="88" y="72" width="1024" height="48" rx="22" fill="#131926"/>
+  <circle cx="122" cy="96" r="6" fill="#ef4444" fill-opacity="0.8"/>
+  <circle cx="144" cy="96" r="6" fill="#f59e0b" fill-opacity="0.8"/>
+  <circle cx="166" cy="96" r="6" fill="#10b981" fill-opacity="0.8"/>
+  <rect x="420" y="84" width="360" height="24" rx="12" fill="#090d14" stroke="#334155" stroke-width="1"/>
+  <!-- Left Sidebar Tree -->
+  <rect x="114" y="144" width="230" height="508" rx="14" fill="#111723" stroke="#1e293b"/>
+  <rect x="136" y="172" width="110" height="12" rx="6" fill="#34d399" fill-opacity="0.75"/>
+  <rect x="136" y="206" width="175" height="32" rx="8" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.4"/>
+  <rect x="136" y="252" width="150" height="10" rx="5" fill="#64748b" fill-opacity="0.5"/>
+  <rect x="150" y="276" width="130" height="8" rx="4" fill="#475569" fill-opacity="0.5"/>
+  <rect x="150" y="298" width="142" height="8" rx="4" fill="#475569" fill-opacity="0.5"/>
+  <rect x="136" y="334" width="160" height="10" rx="5" fill="#38bdf8" fill-opacity="0.5"/>
+  <rect x="150" y="358" width="120" height="8" rx="4" fill="#475569" fill-opacity="0.5"/>
+  <rect x="136" y="550" width="184" height="76" rx="10" fill="#0b0f18" stroke="#334155"/>
+  <rect x="152" y="568" width="90" height="8" rx="4" fill="#34d399"/>
+  <rect x="152" y="588" width="140" height="6" rx="3" fill="#64748b"/>
+  <!-- Main Mermaid Architecture Graph -->
+  <rect x="368" y="144" width="718" height="330" rx="14" fill="#0b101b" stroke="#1e293b"/>
+  <path d="M520 235 L680 235 L680 295 L860 295" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <path d="M520 235 L680 235 L680 185 L860 185" stroke="#34d399" stroke-width="2.5"/>
+  <path d="M520 355 L680 355 L680 295" stroke="#818cf8" stroke-width="2.5"/>
+  <rect x="404" y="205" width="140" height="60" rx="12" fill="#13222e" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="424" y="225" width="84" height="10" rx="5" fill="#38bdf8"/>
+  <rect x="424" y="242" width="56" height="6" rx="3" fill="#94a3b8"/>
+  <rect x="404" y="325" width="140" height="60" rx="12" fill="#1a1a2e" stroke="#818cf8" stroke-width="2"/>
+  <rect x="424" y="345" width="92" height="10" rx="5" fill="#818cf8"/>
+  <rect x="424" y="362" width="66" height="6" rx="3" fill="#94a3b8"/>
+  <rect x="860" y="155" width="180" height="60" rx="12" fill="#102922" stroke="#34d399" stroke-width="2"/>
+  <rect x="880" y="175" width="110" height="10" rx="5" fill="#34d399"/>
+  <rect x="880" y="192" width="76" height="6" rx="3" fill="#94a3b8"/>
+  <rect x="860" y="265" width="180" height="60" rx="12" fill="#13222e" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="880" y="285" width="120" height="10" rx="5" fill="#38bdf8"/>
+  <rect x="880" y="302" width="82" height="6" rx="3" fill="#94a3b8"/>
+  <!-- Bottom Telemetry Strip -->
+  <rect x="368" y="494" width="226" height="158" rx="14" fill="#111723" stroke="#1e293b"/>
+  <rect x="392" y="520" width="90" height="10" rx="5" fill="#34d399"/>
+  <rect x="392" y="550" width="170" height="22" rx="6" fill="#0f172a"/>
+  <rect x="392" y="586" width="130" height="12" rx="6" fill="#38bdf8" fill-opacity="0.5"/>
+  <rect x="614" y="494" width="226" height="158" rx="14" fill="#111723" stroke="#1e293b"/>
+  <polyline points="638,620 676,580 714,594 756,540 806,554" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <rect x="860" y="494" width="226" height="158" rx="14" fill="#111723" stroke="#1e293b"/>
+  <circle cx="973" cy="573" r="46" stroke="#1e293b" stroke-width="12"/>
+  <path d="M973 527 A46 46 0 1 1 932 595" stroke="#34d399" stroke-width="12" stroke-linecap="round" fill="none"/>
+</svg>

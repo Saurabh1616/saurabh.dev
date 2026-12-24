@@ -1,11 +1,18 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
-import { PROJECTS } from "@/data/portfolio";
+import { ArrowLeft, ArrowUpRight, Clock, GitFork, Github, Star } from "lucide-react";
+import { hasProjectWidget } from "@/data/portfolio";
 import { ProjectWidget } from "@/components/ProjectShowcaseWidgets";
+import {
+  extractRepoName,
+  fetchGitHubProjects,
+  fetchGitHubRepoReadme,
+  formatRelativeDate,
+} from "@/lib/github";
 
-export function generateStaticParams() {
-  return PROJECTS.map((project) => ({ slug: project.slug }));
+export async function generateStaticParams() {
+  const { projects } = await fetchGitHubProjects();
+  return projects.map((project) => ({ slug: project.slug }));
 }
 
 export default async function ProjectDetailPage({
@@ -14,8 +21,16 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = PROJECTS.find((p) => p.slug === slug);
+  const { projects } = await fetchGitHubProjects();
+  const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
+
+  const readmeExcerpt =
+    project.source === "github"
+      ? await fetchGitHubRepoReadme(extractRepoName(project))
+      : null;
+  const updatedLabel = formatRelativeDate(project.pushedAt);
+  const showWidget = hasProjectWidget(project.slug);
 
   return (
     <div className="bg-surface py-16 sm:py-20">
@@ -57,11 +72,44 @@ export default async function ProjectDetailPage({
               <Github className="h-4 w-4" />
               View on GitHub
             </a>
+            {project.secondaryLinks?.map((link) => (
+              <a
+                key={link.url}
+                href={link.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 border border-outline-variant/80 px-4 py-2.5 text-xs font-mono text-on-surface-variant hover:text-on-surface hover:bg-surface-container"
+              >
+                {link.label} <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4 pt-3 font-mono text-xs text-on-surface-variant">
+            <span>{project.language}</span>
+            {typeof project.stars === "number" && (
+              <span className="inline-flex items-center gap-1">
+                <Star className="h-3.5 w-3.5 text-amber-300" />
+                {project.stars} stars
+              </span>
+            )}
+            {typeof project.forks === "number" && (
+              <span className="inline-flex items-center gap-1">
+                <GitFork className="h-3.5 w-3.5" />
+                {project.forks} forks
+              </span>
+            )}
+            {updatedLabel && (
+              <span className="inline-flex items-center gap-1">
+                <Clock className="h-3.5 w-3.5 text-emerald-400" />
+                {updatedLabel}
+              </span>
+            )}
           </div>
         </header>
 
         {project.metrics && (
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {project.metrics.map((m) => (
               <div
                 key={m.label}
@@ -78,7 +126,7 @@ export default async function ProjectDetailPage({
           </div>
         )}
 
-        {project.featured && (
+        {showWidget && (
           <div className="pt-2">
             <ProjectWidget slug={project.slug} />
           </div>
@@ -109,6 +157,17 @@ export default async function ProjectDetailPage({
                   {note}
                 </div>
               ))}
+            </div>
+          </section>
+        )}
+
+        {readmeExcerpt && (
+          <section className="space-y-4">
+            <h2 className="text-lg font-display font-semibold text-on-surface">
+              Repository README Excerpt
+            </h2>
+            <div className="border border-outline-variant/50 bg-surface-container-low p-5 text-xs sm:text-sm text-on-surface-variant whitespace-pre-wrap font-mono leading-relaxed">
+              {readmeExcerpt}
             </div>
           </section>
         )}

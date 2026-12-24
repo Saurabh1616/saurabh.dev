@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <radialGradient id="bjaGlow" cx="55%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.24"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#07090e"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="#07090e"/>
+  <rect width="1200" height="750" fill="url(#bjaGlow)"/>
+  <!-- Pipeline flow: Telegram -> Python Filter -> .gov.in Gazette -> Next.js Portal -->
+  <rect x="95" y="265" width="220" height="220" rx="20" fill="#0e1420" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="2"/>
+  <circle cx="205" cy="340" r="38" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M188 340 L220 326 L210 356 L202 344 Z" fill="#38bdf8"/>
+  <rect x="145" y="405" width="120" height="10" rx="5" fill="#e2e8f0" fill-opacity="0.8"/>
+  <rect x="160" y="428" width="90" height="8" rx="4" fill="#64748b"/>
+  <path d="M315 375 L390 375" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 4"/>
+  <rect x="390" y="235" width="240" height="280" rx="20" fill="#0e1420" stroke="#f59e0b" stroke-opacity="0.6" stroke-width="2"/>
+  <rect x="424" y="275" width="130" height="12" rx="6" fill="#f59e0b"/>
+  <rect x="424" y="310" width="170" height="36" rx="8" fill="#131c2e" stroke="#334155"/>
+  <rect x="424" y="362" width="170" height="36" rx="8" fill="#131c2e" stroke="#334155"/>
+  <rect x="424" y="414" width="170" height="36" rx="8" fill="#102922" stroke="#34d399"/>
+  <path d="M630 375 L705 375" stroke="#34d399" stroke-width="3"/>
+  <rect x="705" y="175" width="400" height="400" rx="22" fill="#0d121c" stroke="#34d399" stroke-width="2.2"/>
+  <rect x="738" y="212" width="140" height="26" rx="13" fill="#34d399" fill-opacity="0.2" stroke="#34d399"/>
+  <rect x="738" y="266" width="334" height="74" rx="12" fill="#131c2e" stroke="#1e293b"/>
+  <rect x="760" y="286" width="210" height="10" rx="5" fill="#34d399"/>
+  <rect x="760" y="308" width="260" height="8" rx="4" fill="#94a3b8" fill-opacity="0.5"/>
+  <rect x="738" y="360" width="334" height="74" rx="12" fill="#131c2e" stroke="#1e293b"/>
+  <rect x="760" y="380" width="230" height="10" rx="5" fill="#38bdf8"/>
+  <rect x="760" y="402" width="240" height="8" rx="4" fill="#94a3b8" fill-opacity="0.5"/>
+  <rect x="738" y="454" width="334" height="74" rx="12" fill="#131c2e" stroke="#1e293b"/>
+  <rect x="760" y="474" width="180" height="10" rx="5" fill="#818cf8"/>
+  <rect x="760" y="496" width="250" height="8" rx="4" fill="#94a3b8" fill-opacity="0.5"/>
+</svg>

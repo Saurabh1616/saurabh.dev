@@ -5,12 +5,13 @@ import { Printer } from "lucide-react";
 import {
   EXPERIENCE_TIMELINE,
   PROFILE,
-  PROJECTS,
   TECH_STACK,
 } from "@/data/portfolio";
+import { useProjects } from "@/components/ProjectsProvider";
 
 export default function ResumePage() {
-  const topProjects = PROJECTS.filter((p) => p.featured);
+  const { projects } = useProjects();
+  const topProjects = projects.filter((p) => p.featured);
 
   return (
     <div className="bg-surface py-16 sm:py-20">

@@ -1,20 +1,22 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight, Check, Copy, Github } from "lucide-react";
-import { PROJECTS } from "@/data/portfolio";
+import { ArrowUpRight, Check, Copy, GitFork, Github, RefreshCw, Star } from "lucide-react";
+import { useProjects } from "@/components/ProjectsProvider";
+import { formatRelativeDate } from "@/lib/github";
 
-const FILTERS = ["All", "TypeScript", "Python", "Java", "HTML / JS"] as const;
+const FILTERS = ["All", "TypeScript", "JavaScript", "Python", "Java", "HTML"] as const;
 
 export default function OpenSourcePage() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
+  const { projects, source, isRefreshing, refreshFromGitHub } = useProjects();
 
   const repos =
     filter === "All"
-      ? PROJECTS
-      : PROJECTS.filter((p) =>
-          p.language.toLowerCase().includes(filter.toLowerCase().split(" ")[0])
+      ? projects
+      : projects.filter((p) =>
+          p.language.toLowerCase().includes(filter.toLowerCase())
         );
 
   const copyClone = async (slug: string, url: string) => {
@@ -31,11 +33,28 @@ export default function OpenSourcePage() {
     <div className="bg-surface py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
         <header className="space-y-4 border-b border-outline-variant/40 pb-10">
-          <p className="text-label-caps text-on-surface-variant">
-            OPEN SOURCE
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-label-caps text-on-surface-variant">
+              OPEN SOURCE · AUTO-SYNCED
+            </p>
+            <button
+              type="button"
+              onClick={() => void refreshFromGitHub()}
+              disabled={isRefreshing}
+              className="inline-flex items-center gap-2 border border-outline-variant bg-surface-container-low px-3 py-1.5 font-mono text-[11px] text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer disabled:opacity-60"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin text-cyan-400" : ""}`} />
+              <span>
+                {isRefreshing
+                  ? "Syncing GitHub..."
+                  : source === "github"
+                    ? `${projects.length} Repos · Refresh`
+                    : "Retry GitHub Sync"}
+              </span>
+            </button>
+          </div>
           <h1 className="text-headline-xl text-on-surface">
-            GitHub Repositories
+            GitHub Repositories ({projects.length})
           </h1>
           <p className="text-base text-on-surface-variant max-w-2xl">
             Complete index of public repositories under{" "}
@@ -83,10 +102,22 @@ export default function OpenSourcePage() {
                     {repo.language}
                   </span>
                   {repo.stars ? (
-                    <span className="font-mono text-xs text-amber-300">
-                      ★ {repo.stars}
+                    <span className="inline-flex items-center gap-1 font-mono text-xs text-amber-300">
+                      <Star className="h-3 w-3" />
+                      {repo.stars}
                     </span>
                   ) : null}
+                  {repo.forks ? (
+                    <span className="inline-flex items-center gap-1 font-mono text-xs text-on-surface-variant">
+                      <GitFork className="h-3 w-3" />
+                      {repo.forks}
+                    </span>
+                  ) : null}
+                  {formatRelativeDate(repo.pushedAt) && (
+                    <span className="font-mono text-[10px] text-on-surface-variant/80">
+                      {formatRelativeDate(repo.pushedAt)}
+                    </span>
+                  )}
                 </div>
                 <p className="text-sm text-on-surface-variant leading-relaxed">
                   {repo.shortDesc}
