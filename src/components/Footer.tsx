@@ -32,11 +32,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/gallery" className="hover:text-on-surface transition-colors">
-                  Visual Gallery
-                </Link>
-              </li>
-              <li>
                 <Link href="/about" className="hover:text-on-surface transition-colors">
                   About &amp; Focus
                 </Link>

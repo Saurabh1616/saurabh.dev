@@ -7,9 +7,6 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
-import { ScrollProgress } from "@/components/ScrollProgress";
-import { CommandPalette } from "@/components/CommandPalette";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ProjectsProvider } from "@/components/ProjectsProvider";
@@ -90,20 +87,16 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-surface text-on-surface selection:bg-cyan-400 selection:text-slate-950">
+      <body className="min-h-screen flex flex-col bg-surface text-on-surface selection:bg-primary selection:text-on-primary">
         <ThemeProvider>
           <ProjectsProvider
             initialProjects={synced.projects}
             initialSyncedAt={synced.lastSyncedAt}
             initialSource={synced.source}
           >
-            <SmoothScrollProvider>
-              <ScrollProgress />
-              <CommandPalette />
-              <Navbar />
-              <main className="flex-1 pt-16">{children}</main>
-              <Footer />
-            </SmoothScrollProvider>
+            <Navbar />
+            <main className="flex-1 pt-16">{children}</main>
+            <Footer />
           </ProjectsProvider>
         </ThemeProvider>
       </body>

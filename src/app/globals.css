@@ -4,47 +4,40 @@
   --surface: 250 249 247;
   --surface-container-lowest: 255 255 255;
   --surface-container-low: 244 243 241;
-  --surface-container: 238 237 234;
-  --surface-container-high: 230 229 225;
-  --surface-container-highest: 221 220 216;
-  --on-surface: 18 19 22;
-  --on-surface-variant: 74 77 85;
-  --secondary: 100 104 114;
-  --primary: 12 13 18;
+  --surface-container: 239 238 236;
+  --surface-container-high: 233 232 230;
+  --surface-container-highest: 227 226 224;
+  --on-surface: 26 28 27;
+  --on-surface-variant: 74 75 80;
+  --secondary: 102 103 110;
+  --primary: 1 1 2;
   --on-primary: 255 255 255;
-  --outline-variant: 214 212 206;
-  --nav-bg: rgba(250, 249, 247, 0.78);
-  --glass-bg: rgba(255, 255, 255, 0.72);
-  --glass-border: rgba(18, 19, 22, 0.1);
-  --accent-cyan: 14 165 233;
-  --accent-emerald: 16 185 129;
-  --accent-violet: 99 102 241;
+  --outline-variant: 220 218 213;
+  --nav-bg: rgba(250, 249, 247, 0.85);
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(26, 28, 27, 0.08);
 }
 
 .dark {
-  --surface: 9 10 15;
-  --surface-container-lowest: 13 14 20;
-  --surface-container-low: 17 19 27;
-  --surface-container: 23 26 36;
-  --surface-container-high: 31 35 48;
-  --surface-container-highest: 41 46 62;
-  --on-surface: 243 244 248;
-  --on-surface-variant: 162 168 184;
-  --secondary: 142 148 166;
+  --surface: 17 18 19;
+  --surface-container-lowest: 20 21 22;
+  --surface-container-low: 24 25 26;
+  --surface-container: 31 33 34;
+  --surface-container-high: 38 40 42;
+  --surface-container-highest: 46 48 51;
+  --on-surface: 241 241 239;
+  --on-surface-variant: 168 168 175;
+  --secondary: 156 156 163;
   --primary: 255 255 255;
-  --on-primary: 9 10 15;
-  --outline-variant: 42 46 61;
-  --nav-bg: rgba(9, 10, 15, 0.72);
-  --glass-bg: rgba(17, 19, 27, 0.68);
-  --glass-border: rgba(255, 255, 255, 0.09);
-  --accent-cyan: 56 189 248;
-  --accent-emerald: 52 211 153;
-  --accent-violet: 129 140 248;
+  --on-primary: 17 18 19;
+  --outline-variant: 44 47 50;
+  --nav-bg: rgba(17, 18, 19, 0.85);
+  --glass-bg: rgba(24, 25, 25, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.08);
 }
 
 @theme inline {
   --color-background: rgb(var(--surface));
-  --color-foreground: rgb(var(--on-surface));
   --color-surface: rgb(var(--surface));
   --color-surface-container-lowest: rgb(var(--surface-container-lowest));
   --color-surface-container-low: rgb(var(--surface-container-low));
@@ -58,40 +51,15 @@
   --color-on-primary: rgb(var(--on-primary));
   --color-outline-variant: rgb(var(--outline-variant));
   --color-border: rgb(var(--outline-variant));
-  --color-card: rgb(var(--surface-container-low));
-  --color-card-foreground: rgb(var(--on-surface));
-  --color-muted: rgb(var(--surface-container));
-  --color-muted-foreground: rgb(var(--on-surface-variant));
-  --color-accent: rgb(var(--surface-container-high));
-  --color-accent-foreground: rgb(var(--on-surface));
-  --color-ring: rgb(var(--accent-cyan));
 
   --font-display: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
   --font-serif: var(--font-source-serif), Georgia, serif;
-
-  --animate-marquee: marquee var(--duration, 35s) linear infinite;
-  --animate-marquee-vertical: marquee-vertical var(--duration, 35s) linear infinite;
-  --animate-spotlight: spotlight 2s ease 0.35s 1 forwards;
 }
 
-/* Lenis recommended smooth-scroll setup */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: clip;
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -100,179 +68,69 @@ body {
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
 }
 
 .glass-panel {
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(24px);
 }
 
 .dot-grid {
   background-image: radial-gradient(rgb(var(--outline-variant) / 0.65) 1px, transparent 1px);
-  background-size: 18px 18px;
-}
-
-.architectural-grid {
-  background-image:
-    linear-gradient(to right, rgb(var(--outline-variant) / 0.25) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(var(--outline-variant) / 0.25) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-size: 16px 16px;
 }
 
 .text-display-lg {
   font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(2.65rem, 6.2vw, 5rem);
-  line-height: 1.03;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.08;
   letter-spacing: -0.04em;
   font-weight: 600;
 }
 
 .text-headline-xl {
   font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(2rem, 4.2vw, 3.25rem);
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  font-weight: 500;
 }
 
 .text-headline-lg {
   font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  font-weight: 600;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-weight: 500;
 }
 
 .text-body-intro {
-  font-size: clamp(1.0625rem, 1.45vw, 1.25rem);
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
   line-height: 1.6;
   font-weight: 400;
 }
 
 .text-label-caps {
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   line-height: 1rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   font-weight: 600;
   text-transform: uppercase;
 }
 
-/* Magic UI Marquee keyframes */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(calc(-100% - var(--gap, 1rem)));
-  }
-}
-
-@keyframes marquee-vertical {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(calc(-100% - var(--gap, 1rem)));
-  }
-}
-
-.animate-marquee {
-  animation: marquee var(--duration, 35s) linear infinite;
-}
-
-.animate-marquee-vertical {
-  animation: marquee-vertical var(--duration, 35s) linear infinite;
-}
-
-/* Aceternity Spotlight animation */
-@keyframes spotlight {
-  0% {
-    opacity: 0;
-    transform: translate(-72%, -62%) scale(0.5);
-  }
-  100% {
-    opacity: 1;
-    transform: translate(-50%, -40%) scale(1);
-  }
-}
-
-.animate-spotlight {
-  animation: spotlight 2s ease 0.25s 1 forwards;
-}
-
-/* Aceternity Meteor / Shooting beam */
-@keyframes meteor {
-  0% {
-    transform: rotate(215deg) translateX(0);
-    opacity: 1;
-  }
-  70% {
-    opacity: 1;
-  }
-  100% {
-    transform: rotate(215deg) translateX(-520px);
-    opacity: 0;
-  }
-}
-
-.animate-meteor {
-  animation: meteor 5s linear infinite;
-}
-
-/* Border Beam orbit */
-@keyframes border-beam-spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-beam-spin {
-  animation: border-beam-spin 7s linear infinite;
-}
-
 @keyframes revealUp {
   from {
-    opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
 
 .animate-reveal {
-  animation: revealUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* GSAP Masked word reveal helpers */
-.word-mask {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-}
-
-.word-mask > .word {
-  display: inline-block;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-marquee-vertical,
-  .animate-spotlight,
-  .animate-meteor,
-  .animate-beam-spin,
-  .animate-reveal {
-    animation: none !important;
-  }
+  animation: revealUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media print {
