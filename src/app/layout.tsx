@@ -39,6 +39,9 @@ const sourceSerif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(PROFILE.customDomain),
+  // "./" resolves to the current page, so every page names itself on the main domain.
+  alternates: { canonical: "./" },
   title: {
     default: `${PROFILE.name} — Software Developer`,
     template: `%s | ${PROFILE.name}`,
@@ -55,17 +58,9 @@ export const metadata: Metadata = {
     "VIT Bhopal",
     "Portfolio",
   ],
-  openGraph: {
-    title: `${PROFILE.name} — Software Developer`,
-    description: PROFILE.intro,
-    url: PROFILE.domain,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${PROFILE.name} — Software Developer`,
-    description: PROFILE.intro,
-  },
+  // Title and description are left out so each page's own are used.
+  openGraph: { siteName: PROFILE.name, type: "website", locale: "en_IN", url: "./" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default async function RootLayout({

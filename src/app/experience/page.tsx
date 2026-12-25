@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { EXPERIENCE_TIMELINE } from "@/data/portfolio";
+
+export const metadata: Metadata = {
+  title: "Experience",
+  description: "Experience timeline of Saurabh Rajpoot, software developer.",
+};
 
 export default function ExperiencePage() {
   return (

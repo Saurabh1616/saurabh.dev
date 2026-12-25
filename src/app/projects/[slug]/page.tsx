@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Clock, GitFork, Github, Star } from "lucide-react";
@@ -13,6 +14,17 @@ import {
 export async function generateStaticParams() {
   const { projects } = await fetchGitHubProjects();
   return projects.map((project) => ({ slug: project.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const { projects } = await fetchGitHubProjects();
+  const project = projects.find((p) => p.slug === slug);
+  return project ? { title: project.name, description: project.shortDesc } : {};
 }
 
 export default async function ProjectDetailPage({

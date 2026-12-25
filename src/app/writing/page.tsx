@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import { ARTICLES } from "@/data/portfolio";
+
+export const metadata: Metadata = {
+  title: "Writing",
+  description: "Engineering articles by Saurabh Rajpoot.",
+};
 
 export default function WritingPage() {
   return (

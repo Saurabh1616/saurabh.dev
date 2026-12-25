@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { GraduationCap, MapPin } from "lucide-react";
 import { FOCUS_AREAS, PROFILE, TECH_STACK } from "@/data/portfolio";
+
+export const metadata: Metadata = {
+  title: "About",
+  description: "Background, education and focus areas of Saurabh Rajpoot, a B.Tech CSE (AI & ML) student at VIT Bhopal University.",
+};
 
 export default function AboutPage() {
   return (

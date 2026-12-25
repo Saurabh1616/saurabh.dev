@@ -1,0 +1,29 @@
+# Saurabh Rajpoot
+
+> Portfolio of Saurabh Rajpoot, a software developer and B.Tech CSE (AI & ML) student at VIT Bhopal University. Works mainly with Next.js, TypeScript and Python.
+
+## Pages
+
+- [Projects](https://saurabh1616.is-a.dev/projects): every project, each with its own page
+- [About](https://saurabh1616.is-a.dev/about): background and focus areas
+- [Experience](https://saurabh1616.is-a.dev/experience): timeline
+- [Open source](https://saurabh1616.is-a.dev/open-source): GitHub work
+- [Writing](https://saurabh1616.is-a.dev/writing): engineering articles
+- [Resume](https://saurabh1616.is-a.dev/resume)
+- [Contact](https://saurabh1616.is-a.dev/contact)
+
+## Live projects
+
+- [InterviewIQ](https://interviewiq-aihelp.onrender.com): practice interviews built from a resume and job description
+- [CaseHorizon](https://casehorizon.vercel.app): how long Indian courts take, from public records
+- [DevHunt](https://gitdevhunt.vercel.app): GitHub repository discovery and architecture diagrams
+- [Bharat Job Alert](https://bharatjobalert.vercel.app): Indian government job listings
+- [ScholarFinder India](https://myscholarfinder.vercel.app): scholarship search and matching
+- [CardScope India](https://cardscopeindia.vercel.app): Indian credit card comparison
+- [Tech Calendar 2027](https://techcalendar.vercel.app): hackathons and conferences
+- [VITPYQ](https://vitpyq.vercel.app): past exam papers for VIT students
+- [Desi Boys Radio](https://desi-boys-radio.vercel.app): playlist radio
+
+## Optional
+
+- [GitHub](https://github.com/Saurabh1616)
