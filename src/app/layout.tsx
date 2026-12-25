@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import {
   Hanken_Grotesk,
   Inter,
@@ -99,6 +100,8 @@ export default async function RootLayout({
             <Footer />
           </ProjectsProvider>
         </ThemeProvider>
+        {/* Vercel only: the script does not exist on GitHub Pages. */}
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );
